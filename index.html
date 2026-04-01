@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Gửi em 💌</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+      font-family: "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      color: white;
+    }
+
+    .envelope {
+      width: 220px;
+      height: 160px;
+      background: white;
+      border-radius: 10px;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      transition: 0.3s;
+      margin: auto;
+    }
+
+    .envelope:hover {
+      transform: scale(1.05);
+    }
+
+    .envelope:active {
+      transform: scale(0.95);
+    }
+
+    .text {
+      color: #ff4d6d;
+      font-weight: bold;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .hint {
+      margin-top: 15px;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* hiệu ứng rung nhẹ */
+    @keyframes shake {
+      0% { transform: rotate(0); }
+      25% { transform: rotate(2deg); }
+      50% { transform: rotate(0); }
+      75% { transform: rotate(-2deg); }
+      100% { transform: rotate(0); }
+    }
+
+    .envelope {
+      animation: shake 2s infinite;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="envelope" onclick="openLetter()">
+    <div class="text">
+      💌<br>
+      Hãy mở lá thư này
+    </div>
+  </div>
+
+  <div class="hint">(bấm vào đây nha 😳)</div>
+</div>
+
+<script>
+  function openLetter() {
+    window.location.href = "letter.html";
+  }
+</script>
+
+</body>
+</html>
