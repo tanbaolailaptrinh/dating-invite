@@ -2,42 +2,68 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
+
+  <!-- mobile chuẩn iPhone -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
   <title>Gửi em 💌</title>
 
   <style>
     body {
       margin: 0;
-      height: 100vh;
+      min-height: 100vh;
+
       display: flex;
       justify-content: center;
       align-items: center;
-      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
-      font-family: "Segoe UI", sans-serif;
+
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      /* nền gradient mượt hơn */
+      background: linear-gradient(-45deg, #fbc2eb, #a6c1ee, #ffdde1, #c2e9fb);
+      background-size: 400% 400%;
+      animation: bgMove 10s ease infinite;
+
       overflow: hidden;
+      padding: 20px;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
     .container {
       text-align: center;
       color: white;
+      animation: fadeIn 0.8s ease;
     }
 
     .envelope {
-      width: 220px;
-      height: 160px;
-      background: white;
-      border-radius: 10px;
-      position: relative;
-      cursor: pointer;
+      width: 260px;
+      height: 180px;
+
+      background: rgba(255,255,255,0.95);
+      border-radius: 18px;
+
       display: flex;
       justify-content: center;
       align-items: center;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-      transition: 0.3s;
+
       margin: auto;
+
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+      cursor: pointer;
+
+      transition: 0.25s ease;
+
+      /* rung nhẹ */
+      animation: shake 2.5s infinite;
     }
 
     .envelope:hover {
-      transform: scale(1.05);
+      transform: scale(1.06);
     }
 
     .envelope:active {
@@ -46,28 +72,41 @@
 
     .text {
       color: #ff4d6d;
-      font-weight: bold;
+      font-weight: 700;
+      font-size: 18px;
       text-align: center;
-      font-size: 16px;
+      line-height: 1.4;
     }
 
     .hint {
-      margin-top: 15px;
-      font-size: 14px;
+      margin-top: 18px;
+      font-size: 15px;
       opacity: 0.9;
     }
 
-    /* hiệu ứng rung nhẹ */
+    /* rung nhẹ kiểu iOS */
     @keyframes shake {
       0% { transform: rotate(0); }
-      25% { transform: rotate(2deg); }
+      25% { transform: rotate(1.5deg); }
       50% { transform: rotate(0); }
-      75% { transform: rotate(-2deg); }
+      75% { transform: rotate(-1.5deg); }
       100% { transform: rotate(0); }
     }
 
-    .envelope {
-      animation: shake 2s infinite;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* hiệu ứng glow nhẹ */
+    .envelope::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 180px;
+      border-radius: 18px;
+      box-shadow: 0 0 30px rgba(255,77,109,0.2);
+      z-index: -1;
     }
 
   </style>
