@@ -2,38 +2,55 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>Lá thư này dành cho Phương Khánh 💖</title>
+  <title>Lá thư này dành cho chị Khánh 💖</title>
 
   <style>
     body {
       margin: 0;
-      background: #fdf6f0;
       font-family: "Segoe UI", sans-serif;
+
+      /* Background gradient động */
+      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+      background-size: 400% 400%;
+      animation: gradientBG 10s ease infinite;
+
       display: flex;
       justify-content: center;
       align-items: center;
-      height: 100vh;
-      padding: 20px;
+      min-height: 100vh;
+      padding: 15px;
+      overflow: hidden;
+    }
+
+    /* Animation nền */
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
     .letter {
-      background: #fff;
-      padding: 30px;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      padding: 25px;
       width: 100%;
-      max-width: 400px;
-      border-radius: 15px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      max-width: 350px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
       text-align: center;
       animation: fadeIn 1s ease;
+      z-index: 2;
     }
 
     h2 {
       color: #ff4d6d;
+      font-size: 1.4em;
     }
 
     p {
-      margin: 15px 0;
+      margin: 12px 0;
       line-height: 1.5;
+      font-size: 0.95em;
     }
 
     .msg {
@@ -43,12 +60,13 @@
     }
 
     button {
-      padding: 12px 20px;
-      margin: 10px;
+      padding: 12px 18px;
+      margin: 8px;
       border: none;
-      border-radius: 20px;
+      border-radius: 25px;
       cursor: pointer;
-      font-size: 1em;
+      font-size: 0.9em;
+      transition: 0.2s;
     }
 
     #yesBtn {
@@ -57,11 +75,11 @@
     }
 
     #noBtn {
-      background: #ddd;
+      background: #eee;
     }
 
     button:active {
-      transform: scale(0.95);
+      transform: scale(0.92);
     }
 
     /* POPUP */
@@ -71,7 +89,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(0,0,0,0.5);
+      background: rgba(0,0,0,0.6);
       display: none;
       justify-content: center;
       align-items: center;
@@ -80,7 +98,7 @@
 
     .popupBox {
       background: white;
-      padding: 25px;
+      padding: 20px;
       border-radius: 15px;
       text-align: center;
       animation: scaleIn 0.3s ease;
@@ -94,6 +112,27 @@
       margin-top: 15px;
       background: #ff4d6d;
       color: white;
+    }
+
+    /* trái tim bay */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      color: #ff4d6d;
+      font-size: 20px;
+      animation: floatUp 5s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
     }
 
     @keyframes fadeIn {
@@ -110,12 +149,24 @@
 
 <body>
 
+<!-- trái tim nền -->
+<script>
+  for (let i = 0; i < 15; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+  }
+</script>
+
 <div class="letter">
-  <h2>Gửi Phương Khánh 💖</h2>
+  <h2>Gửi em 💖</h2>
 
   <p>
-    Hế lô bbi<br>
-    Hẹn hò với anh nhé 😳
+    Ê người đẹp sao mà nói chuyện dth quá z<br>
+    Và em muốn nói chị một điều là đi hẹn hò với em nhé 😳
   </p>
 
   <p><b>Em có muốn gặp anh không?</b></p>
@@ -138,7 +189,7 @@
 <script>
   const messages = [
     "Tại sao lại không 🥺",
-    "Anh dễ thương thế cơ mà 💖",
+    "Em dễ thương thế cơ mà 💖",
     "Không đi cũng phải đi 😆",
     "Bấm 'Không' là có đi đó nha 😏",
     "Anh buồn đó 😢",
@@ -153,18 +204,15 @@
 
   noBtn.addEventListener("click", () => {
     index++;
-  
-    // đổi nút sau 5 lần
+
     if (index === 6) {
       noBtn.innerText = "Thôi đồng ý luôn 😆";
       noBtn.style.background = "#ff4d6d";
       noBtn.style.color = "#fff";
     }
-  
-    // hiện message
+
     msgBox.innerText = messages[(index - 1) % messages.length];
-  
-    // sau 7 lần -> auto popup
+
     if (index === 7) {
       openPopup();
     }
